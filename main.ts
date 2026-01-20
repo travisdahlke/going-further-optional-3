@@ -1,3 +1,8 @@
+controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
+    if (truck.vx < 1000) {
+        truck.ax = 200
+    }
+})
 scene.onOverlapTile(SpriteKind.Player, assets.tile`empty cave`, function (sprite, location) {
     game.over(true)
 })
@@ -30,5 +35,8 @@ music.play(music.createSong(hex`00780004080100`), music.PlaybackMode.LoopingInBa
 game.onUpdateInterval(500, function () {
     if (truck.y == 96) {
         jumps = 0
+    }
+    if (truck.vx >= 100) {
+        truck.ax = 0
     }
 })
